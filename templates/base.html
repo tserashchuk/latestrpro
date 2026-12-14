@@ -1,179 +1,149 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="utf-8">
-    <title>{% block page_title %}{% endblock %}</title>
-    <meta name="description" content="{% block meta_description %}{% endblock %} "/>
+    <title>{% block page_title %}Скупка радиодеталей и плат — ЭкоСкуп{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Скупка радиодеталей, плат и электронного лома по всей России. Выездная заготовка, пункты приёма, прозрачный прайс.{% endblock %}"/>
     {% block opg %}{% endblock %}
 
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
+    <meta content="скупка радиодеталей, прием плат, электронный лом" name="keywords">
 
-    <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
+    {% block styles %}
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
 
-    <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Icon Font Stylesheet -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
     <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
     <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
-
-    <!-- Customized Bootstrap Stylesheet -->
     <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
-
-    <!-- Template Stylesheet -->
     <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    {% endblock %}
 
-
-
-<script type="application/ld+json">
+    <script type="application/ld+json">
     {
-          "@context": "https://schema.org",
-          "@graph": [
-              {
-                  "@type": "ImageObject",
-                  "@id": "{% static '/img/logo.png' %}",
-                  "url": "{% static '/img/logo.png' %}",
-                  "contentUrl": "{% static '/img/logo.png' %}"
-              }, {
-                  "@type": "ImageObject",
-                  "@id": "{% static '/img/logo-light@2x.png' %}",
-                  "url": "{% static '/img/logo-light@2x.png' %}",
-                  "contentUrl": "{% static '/img/logo-light@2x.png' %}"
-              }, {
-                  "@type": "ImageObject",
-                  "@id": "{% static '/img/logo-rpro-white-3.png' %}",
-                  "url": "{% static '/img/logo-rpro-white-3.png' %}",
-                  "contentUrl": "{% static '/img/logo-rpro-white-3.png' %}"
-              }, {
-                    "@type": "ImageObject",
-                    "@id": "{% static '/img/logo-light.png' %}",
-                    "url": "{% static '/img/logo-light.png' %}",
-                    "contentUrl": "{% static '/img/logo-light.png' %}"
-              }, {
-                "@type": "ImageObject",
-                "@id": "{% static '/img/concept/concept7.png' %}",
-                "url": "{% static '/img/concept/concept7.png' %}",
-                "contentUrl": "{% static '/img/concept/concept7.png' %}"
-              }, {
-                "@type": "ImageObject",
-                "@id": "{% static '/img/concept/concept7@2x.png' %}",
-                "url": "{% static '/img/concept/concept7@2x.png' %}",
-                "contentUrl": "{% static '/img/concept/concept7@2x.png' %}"
-              }]
-
+      "@context": "https://schema.org",
+      "@type": ["Organization", "LocalBusiness"],
+      "name": "ООО «ЭкоСкуп»",
+      "alternateName": "ЭкоСкуп",
+      "url": "{{ request.scheme }}://{{ request.get_host }}/",
+      "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'img/ecoskup.svg' %}",
+      "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'img/circuit-assembly.webp' %}",
+      "description": "Скупка радиодеталей, плат и электронного лома по всей России. Оценка по XRF, оплата сразу, выездная заготовка.",
+      "telephone": "+74951234567",
+      "email": "info@demopriem.ru",
+      "foundingDate": "2014",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Демонстрационная, д. 1, офис 101",
+        "addressLocality": "Москва",
+        "postalCode": "125009",
+        "addressCountry": "RU"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 55.7558,
+        "longitude": 37.6173
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "10:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday", "Sunday"],
+          "opens": "11:00",
+          "closes": "18:00"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "priceRange": "₽₽",
+      "taxID": "7701234567",
+      "vatID": "7701234567",
+      "identifier": [
+        { "@type": "PropertyValue", "name": "ИНН", "value": "7701234567" },
+        { "@type": "PropertyValue", "name": "КПП", "value": "770101001" },
+        { "@type": "PropertyValue", "name": "ОГРН", "value": "1234567890123" },
+        { "@type": "PropertyValue", "name": "Лицензия (демо)", "value": "ЛДМ-77-000001" }
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+74951234567",
+        "contactType": "customer service",
+        "availableLanguage": ["Russian"],
+        "areaServed": "RU"
       }
+    }
     </script>
-
- {% block scripts %}{% endblock %}
-
+    {% block scripts %}{% endblock %}
 </head>
 <body>
+{% block page %}
 <div class="container-xxl bg-white p-0">
-        <!-- Spinner Start -->
         <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
             <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-                <span class="sr-only">Loading...</span>
+                <span class="sr-only">Загрузка...</span>
             </div>
         </div>
-        <!-- Spinner End -->
 
-
-        <!-- Navbar & Hero Start -->
         <div class="container-xxl position-relative p-0">
             <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
-                <a href="" class="navbar-brand p-0">
-                    <h1 class="m-0"><i class="fa fa-server me-3"></i>GreenHost</h1>
-                    <!-- <img src="img/logo.png" alt="Logo"> -->
+                <a href="{% url 'home' %}" class="navbar-brand p-0">
+                    <h1 class="m-0 text-primary">ЭкоСкуп</h1>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                     <span class="fa fa-bars"></span>
                 </button>
-                 <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="collapse navbar-collapse" id="navbarCollapse">
                     <div class="navbar-nav ms-auto py-0">
-                        <a href="{% url 'home' %}" class="nav-item nav-link active">Главная</a>
-                        <a href="{% url 'category' %}" class="nav-item nav-link">Прайслист</a>
+                        <a href="{% url 'home' %}" class="nav-item nav-link">Главная</a>
+                        <a href="{% url 'category' %}" class="nav-item nav-link">Каталог</a>
+                        <a href="{% url 'skupka' %}" class="nav-item nav-link">Скупка</a>
+                        <a href="{% url 'punkty' %}" class="nav-item nav-link">Пункты приёма</a>
+                        <a href="{% url 'news' %}" class="nav-item nav-link">Новости</a>
                         <a href="{% url 'contact' %}" class="nav-item nav-link">Контакты</a>
-{#                        <a href="{% url 'priem' %}" class="nav-item nav-link">Hosting</a>#}
-{#                        <div class="nav-item dropdown">#}
-{#                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>#}
-{#                            <div class="dropdown-menu m-0">#}
-{#                                <a href="team.html" class="dropdown-item">Our Team</a>#}
-{#                                <a href="testimonial.html" class="dropdown-item">Testimonial</a>#}
-{#                                <a href="comparison.html" class="dropdown-item">Comparison</a>#}
-{#                            </div>#}
-{#                        </div>#}
-{#                        <a href="contact.html" class="nav-item nav-link">Contact</a>#}
                     </div>
-                    <butaton type="button" class="btn text-secondary ms-3" data-bs-toggle="modal" data-bs-target="#searchModal"><i class="fa fa-search"></i></butaton>
-                    <a href="" class="btn btn-secondary py-2 px-4 ms-3">Register</a>
+                    <a href="tel:+74951234567" class="btn btn-secondary py-2 px-4 ms-3">+7 (495) 123-45-67</a>
                 </div>
             </nav>
 {% block content %}
 {% endblock %}
 
-
-
-        <!-- Footer Start -->
         <div class="container-fluid bg-primary text-white footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
             <div class="container py-5 px-lg-5">
                 <div class="row gy-5 gx-4 pt-5">
-                    <div class="col-12">
-                        <h5 class="fw-bold text-white mb-4">Subscribe Our Newsletter</h5>
-                        <div class="position-relative" style="max-width: 400px;">
-                            <input class="form-control bg-white border-0 w-100 py-3 ps-4 pe-5" type="text" placeholder="Enter your email">
-                            <button type="button" class="btn btn-primary py-2 px-3 position-absolute top-0 end-0 mt-2 me-2">Submit</button>
-                        </div>
+                    <div class="col-lg-4 col-md-6">
+                        <h5 class="fw-bold text-white mb-4">ООО «ЭкоСкуп»</h5>
+                        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>г. Москва, ул. Демонстрационная, д. 1, офис 101</p>
+                        <p class="mb-2"><i class="fa fa-phone-alt me-3"></i><a class="text-white" href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+                        <p class="mb-2"><i class="fa fa-envelope me-3"></i><a class="text-white" href="mailto:info@demopriem.ru">info@demopriem.ru</a></p>
+                        <p class="mb-0 small opacity-75">ИНН 7701234567 · КПП 770101001<br>ОГРН 1234567890123</p>
                     </div>
-                    <div class="col-lg-5 col-md-12">
-                        <div class="row gy-5 g-4">
-                            <div class="col-md-6">
-                                <h5 class="fw-bold text-white mb-4">About Us</h5>
-                                <a class="btn btn-link" href="">About Us</a>
-                                <a class="btn btn-link" href="">Contact Us</a>
-                                <a class="btn btn-link" href="">Privacy Policy</a>
-                                <a class="btn btn-link" href="">Terms & Condition</a>
-                                <a class="btn btn-link" href="">Support</a>
-                            </div>
-                            <div class="col-md-6">
-                                <h5 class="fw-bold text-white mb-4">Our Services</h5>
-                                <a class="btn btn-link" href="">Domain Register</a>
-                                <a class="btn btn-link" href="">Shared Hosting</a>
-                                <a class="btn btn-link" href="">VPS Hosting</a>
-                                <a class="btn btn-link" href="">Dedicated Hosting</a>
-                                <a class="btn btn-link" href="">Reseller Hosting</a>
-                            </div>
-                        </div>
+                    <div class="col-lg-4 col-md-6">
+                        <h5 class="fw-bold text-white mb-4">Услуги</h5>
+                        <a class="btn btn-link" href="{% url 'category' %}">Скупка радиодеталей и плат</a>
+                        <a class="btn btn-link" href="{% url 'priem' %}">Приём техники</a>
+                        <a class="btn btn-link" href="{% url 'vyvoz' %}">Вывоз оборудования</a>
+                        <a class="btn btn-link" href="{% url 'yuriki' %}">Утилизация для юрлиц</a>
+                        <a class="btn btn-link" href="{% url 'punkty' %}">Пункты приёма</a>
                     </div>
-                    <div class="col-md-6 col-lg-3">
-                        <h5 class="fw-bold text-white mb-4">Get In Touch</h5>
-                        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, New York, USA</p>
-                        <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
-                        <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
-                        <div class="d-flex pt-2">
-                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
-                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
-                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
-                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4 mt-lg-n5">
-                        <div class="bg-light rounded" style="padding: 30px;">
-                            <input type="text" class="form-control border-0 py-2 mb-2" placeholder="Name">
-                            <input type="email" class="form-control border-0 py-2 mb-2" placeholder="Email">
-                            <textarea class="form-control border-0 mb-2" rows="2" placeholder="Message"></textarea>
-                            <button class="btn btn-primary w-100 py-2">Send Message</button>
-                        </div>
+                    <div class="col-lg-4 col-md-12">
+                        <h5 class="fw-bold text-white mb-4">Заявка</h5>
+                        <p class="mb-3">Оставьте телефон — перезвоним и сориентируем по цене.</p>
+                        <a href="{% url 'contact' %}" class="btn btn-secondary py-2 px-4">Связаться</a>
                     </div>
                 </div>
             </div>
@@ -181,41 +151,33 @@
                 <div class="copyright">
                     <div class="row">
                         <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                            &copy; <a class="border-bottom" href="#">VsePlaty</a>, Права не защищены.
-
-							<!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
-
+                            &copy; {% now "Y" %} ООО «ЭкоСкуп». Демо-реквизиты для разработки.
                         </div>
                         <div class="col-md-6 text-center text-md-end">
                             <div class="footer-menu">
-                                <a href="">Home</a>
-                                <a href="">Cookies</a>
-                                <a href="">Help</a>
-                                <a href="">FQAs</a>
+                                <a href="{% url 'home' %}">Главная</a>
+                                <a href="{% url 'category' %}">Каталог</a>
+                                <a href="{% url 'contact' %}">Контакты</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Footer End -->
 
-
-        <!-- Back to Top -->
         <a href="#" class="btn btn-lg btn-secondary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
     </div>
 
-    <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{% static 'lib/wow/wow.min.js' %}"></script>
     <script src="{% static 'lib/easing/easing.min.js' %}"></script>
     <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
     <script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
-    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}" ></script>
-
-    <!-- Template Javascript -->
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
     <script src="{% static 'js/main.js' %}"></script>
+{% endblock %}
+    {% block extra_scripts %}{% endblock %}
 </body>
 
 </html>

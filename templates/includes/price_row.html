@@ -1,0 +1,10 @@
+{% if product.url %}<a class="price-tile" href="{{ product.url }}">{% else %}<div class="price-tile">{% endif %}
+    {% if product.image %}
+    <span class="price-thumb" aria-hidden="true">
+        <img src="{{ product.image }}" alt="" loading="lazy" decoding="async" width="400" height="267">
+    </span>
+    {% endif %}
+    <span class="price-name">{{ product.name }}</span>
+    {% if not product.image and product.url %}<svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>{% endif %}
+    <span class="price-meta"><strong>{{ product.price }} ₽</strong><span>/ {{ product.unit }}</span></span>
+{% if product.url %}</a>{% else %}</div>{% endif %}

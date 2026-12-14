@@ -1,83 +1,95 @@
-{% extends 'base_for_product.html' %}
-{% load static thumbnail editorjs %}
+{% extends 'layouts/site.html' %}
+{% load static %}
 
-
-{% block page_title %}{{ product.product_title }}{% endblock %}
-{% block meta_description %} {{ product.product_metadesc }}{% endblock %}
-
-
-<div itemscope itemtype="http://schema.org/Product">
-    <span itemprop="name">test_prod</span>
-</div>
+{% block page_title %}{{ page_title_text }}{% endblock %}
+{% block meta_description %}{{ product.product_short_desc|default:product.product_name }} Приём в Москве, цена в рублях.{% endblock %}
 
 {% block opg %}
-    <meta property="og:title" content="{{ product.product_title }}" />
-    <meta property="og:description" content="{{ product.product_metadesc }}" />
-    <meta property="og:url" content="{{ request.build_absolute_uri }}" />
-    <meta property="og:image" content="{{ product.product_image.url }}" />
-    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<meta property="og:title" content="{{ page_title_text }}"/>
+<meta property="og:description" content="{{ product.product_short_desc|default:product.product_name }}"/>
+<meta property="og:url" content="{{ request.build_absolute_uri }}"/>
+{% if product_photo %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ product_photo }}"/>{% endif %}
 {% endblock %}
 
-
-{% block content %}
-    <section id="snippet-9" class="wrapper bg-light wrapper-border">
-       <div class="container pt-16 pb-12">
-    <div class="row gx-lg-8 gx-xl-12 gy-10 align-items-center">
-      <div class="col-md-8 col-lg-6 col-xl-5 order-lg-2 position-relative">
-        <div class="shape bg-soft-primary rounded-circle rellax w-20 h-20" data-rellax-speed="1" style="top: -2rem; right: -1.9rem;"></div>
-        <figure class="rounded jquery-zoom" style="cursor: crosshair">
-			<img src="{{ product.product_image.url }}" class="d-none"  />
-			<img src="{% thumbnail product.product_image 500x500 %}" alt="{{ product.product_name }}" />
-		</figure>
-      </div>
-      <!--/column -->
-      <div class="col-lg-6">
-        <h1 class="display-4 mb-3">{{product.product_name}}</h1>
-        <p class="lead fs-lg">{{product.product_short_desc}}</p>
-        <p><span class="fs-15 text-uppercase text-line text-primary text-center"><strong>Артикул:</strong></span> {{ product.product_desc }}</p>
-        <p><span class="fs-15 text-uppercase text-line text-primary text-center"><strong>Цена закупки:</strong></span> {{ product.product_price }} BYN</p>
-        <div class="row gx-xl-10 gy-6">
-          <div class="col-md-6">
-            <div class="d-flex flex-row">
-             <a href="#" class="btn btn-lg btn-primary rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#modal-01">Заказать звонок</a>
+{% block main %}
+<main class="catalog-page product-page">
+    <section class="wrap section catalog-hero">
+        <nav class="crumbs" aria-label="Навигация">
+            <a href="{% url 'home' %}">Главная</a><span>/</span>
+            <a href="{{ product.category.get_absolute_url }}">{{ product.category.cat_name }}</a><span>/</span>
+            <span aria-current="page">{{ product.product_name }}</span>
+        </nav>
+        <div class="product-layout">
+            <div class="product-title">
+                {% if product.product_desc %}
+                <span class="product-code">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M7 5v14M10 5v14M15 5v14M17 5v14M21 5v14"/></svg>
+                    Артикул {{ product.product_desc }}
+                </span>
+                {% endif %}
+                <h1>{{ product.product_name }}</h1>
             </div>
-          </div>
-          <!--/column -->
-
-          <!--/column -->
-        </div>
-        <!--/.row -->
-      </div>
-      <!--/column -->
-    </div>
-    <!--/.row -->
-  </div>
-  <!-- /.container -->
-        <div class="container pb-15 pb-md-17">
-            <div class="card">
-                <div class="card-footer border-0 position-relative">
-                    <a class="collapse-link collapsed stretched-link" data-bs-toggle="collapse"
-                       href="#collapse-snippet-9">Подробное описание и характеристики</a>
+            {% if product_photo %}
+            <button class="product-media" type="button" data-dialog="product-zoom" aria-label="Увеличить фото: {{ product.product_name }}">
+                <img src="{{ product_photo }}" alt="{{ product.product_name }}" width="400" height="267" fetchpriority="high">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+            </button>
+            {% else %}
+            <div class="product-art">
+                <div class="hero-scatter" aria-hidden="true" data-parallax>
+                    {% for piece in hero_scatter %}
+                    <img class="scatter-piece" src="{% static piece %}" alt="" width="180" height="180" decoding="async">
+                    {% endfor %}
                 </div>
-                <!--/.card-footer -->
-                <div id="collapse-snippet-9" class="card-footer p-5 accordion-collapse collapse">
-                    {{ product.body_editorjs | editorjs }}
-                
-                    <!--/.code-wrapper -->
-                </div>
-                <!--/.card-footer -->
+                <span>Иллюстрация категории «{{ product.category.cat_name }}»</span>
             </div>
-            <!--/.card -->
+            {% endif %}
+            <div class="product-info">
+                {% if product.product_short_desc %}<p>{{ product.product_short_desc }}</p>{% endif %}
+                <div class="product-rate">
+                    <span>Цена приёма</span>
+                    {% if product.product_price %}
+                    <strong>{{ price_display }} ₽</strong><span>/ {{ unit }}</span>
+                    {% else %}
+                    <strong>По запросу</strong>
+                    {% endif %}
+                </div>
+                <div class="catalog-cta">
+                    <a class="cta" href="{% url 'home' %}#calculator"><span class="btn">Рассчитать стоимость</span><svg><use href="#arrow"/></svg></a>
+                    <button class="link" type="button" data-dialog="photo"><svg><use href="#camera"/></svg>Оценка по фото</button>
+                </div>
+            </div>
         </div>
-        <!-- /.container -->
     </section>
+
+    {% if related %}
+    <section class="wrap section related-products">
+        <div class="heading">
+            <h2>Похожие позиции</h2>
+            <a class="link" href="{{ product.category.get_absolute_url }}">Вся категория <svg><use href="#arrow"/></svg></a>
+        </div>
+        <div class="related-grid">
+            {% for item in related %}
+            <a href="{{ item.url }}" class="related-item">
+                {% if item.image %}
+                <img src="{{ item.image }}" alt="" loading="lazy" decoding="async" width="96" height="64">
+                {% endif %}
+                <span>{{ item.name }}</span>
+                <span class="price-meta"><strong>{{ item.price }} ₽</strong><span>/ {{ item.unit }}</span></span>
+                <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</main>
 {% endblock %}
 
-{% block extra_scripts %}
-<script type="text/javascript" src={% static "/js/jquery.zoom.min.js" %}></script>
-<script>
-$(document).ready(function(){
-  $('.jquery-zoom').zoom();
-});
-</script>
+{% block site_dialogs %}
+{% if product_photo %}
+<dialog id="product-zoom" aria-label="Фото: {{ product.product_name }}">
+    <button type="button" class="close" aria-label="Закрыть"><svg class="cross"><use href="#plus"/></svg></button>
+    <img src="{{ product_photo }}" alt="{{ product.product_name }}">
+</dialog>
+{% endif %}
 {% endblock %}

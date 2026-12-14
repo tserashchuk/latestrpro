@@ -1,0 +1,91 @@
+{
+  "plata": [
+    "img/pieces/plata/01.webp",
+    "img/pieces/plata/02.webp",
+    "img/pieces/plata/03.webp",
+    "img/pieces/plata/04.webp",
+    "img/pieces/plata/05.webp"
+  ],
+  "kondensator": [
+    "img/pieces/kondensator/01.webp",
+    "img/pieces/kondensator/02.webp",
+    "img/pieces/kondensator/03.webp",
+    "img/pieces/kondensator/04.webp",
+    "img/pieces/kondensator/05.webp",
+    "img/pieces/kondensator/06.webp",
+    "img/pieces/kondensator/07.webp"
+  ],
+  "mikroshema": [
+    "img/pieces/mikroshema/01.webp",
+    "img/pieces/mikroshema/02.webp",
+    "img/pieces/mikroshema/03.webp",
+    "img/pieces/mikroshema/04.webp",
+    "img/pieces/mikroshema/05.webp",
+    "img/pieces/mikroshema/06.webp",
+    "img/pieces/mikroshema/07.webp",
+    "img/pieces/mikroshema/08.webp"
+  ],
+  "tranzistor": [
+    "img/pieces/tranzistor/01.webp",
+    "img/pieces/tranzistor/02.webp",
+    "img/pieces/tranzistor/03.webp",
+    "img/pieces/tranzistor/04.webp",
+    "img/pieces/tranzistor/05.webp",
+    "img/pieces/tranzistor/06.webp",
+    "img/pieces/tranzistor/07.webp",
+    "img/pieces/tranzistor/08.webp"
+  ],
+  "rezistor": [
+    "img/pieces/rezistor/01.webp",
+    "img/pieces/rezistor/02.webp",
+    "img/pieces/rezistor/03.webp",
+    "img/pieces/rezistor/04.webp",
+    "img/pieces/rezistor/05.webp",
+    "img/pieces/rezistor/06.webp",
+    "img/pieces/rezistor/07.webp",
+    "img/pieces/rezistor/08.webp"
+  ],
+  "razem": [
+    "img/pieces/razem/01.webp",
+    "img/pieces/razem/02.webp",
+    "img/pieces/razem/03.webp",
+    "img/pieces/razem/04.webp",
+    "img/pieces/razem/05.webp",
+    "img/pieces/razem/06.webp",
+    "img/pieces/razem/07.webp"
+  ],
+  "rele": [
+    "img/pieces/rele/01.webp",
+    "img/pieces/rele/02.webp",
+    "img/pieces/rele/03.webp",
+    "img/pieces/rele/04.webp",
+    "img/pieces/rele/05.webp",
+    "img/pieces/rele/06.webp",
+    "img/pieces/rele/07.webp",
+    "img/pieces/rele/08.webp"
+  ],
+  "lampy": [
+    "img/pieces/lampy/01.webp",
+    "img/pieces/lampy/02.webp",
+    "img/pieces/lampy/03.webp",
+    "img/pieces/lampy/04.webp",
+    "img/pieces/lampy/05.webp",
+    "img/pieces/lampy/06.webp",
+    "img/pieces/lampy/07.webp",
+    "img/pieces/lampy/08.webp"
+  ],
+  "tehnika": [
+    "img/pieces/tehnika/01.webp",
+    "img/pieces/tehnika/02.webp"
+  ],
+  "radiodetali": [
+    "img/pieces/radiodetali/01.webp",
+    "img/pieces/radiodetali/02.webp",
+    "img/pieces/radiodetali/03.webp",
+    "img/pieces/radiodetali/04.webp",
+    "img/pieces/radiodetali/05.webp",
+    "img/pieces/radiodetali/06.webp",
+    "img/pieces/radiodetali/07.webp",
+    "img/pieces/radiodetali/08.webp"
+  ]
+}

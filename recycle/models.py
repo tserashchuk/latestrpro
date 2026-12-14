@@ -25,6 +25,10 @@ class Category(models.Model):
         return self.cat_name
 
     def get_absolute_url(self):
+        from recycle import catalog_structure as catalog
+        path = catalog.CATEGORY_PATHS.get(self.cat_slug)
+        if path:
+            return catalog.page_url(path)
         return reverse('products', args=[self.cat_slug])
 
 class Product(models.Model):

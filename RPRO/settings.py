@@ -24,10 +24,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-!5i9)j-2y^2i@m&x66u#)#3+++@01)bd&-jhm)!fvu-+f!3lks'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
 
-#ALLOWED_HOSTS = ['rpro.pythonanywhere.com','127.0.0.1:8000','127.0.0.1']
-ALLOWED_HOSTS = ['*','0.0.0.0','178.159.45.115']
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        'DJANGO_ALLOWED_HOSTS',
+        'tserashchuk.pythonanywhere.com,127.0.0.1,localhost,0.0.0.0,*',
+    ).split(',')
+    if host.strip()
+]
 
 # Application definition
 
@@ -50,6 +56,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'RPRO.middleware.BasicAuthMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -57,6 +64,11 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware'
 ]
+
+# HTTP Basic Auth for private demos. Empty password = gate off (local default).
+BASIC_AUTH_USER = os.environ.get('BASIC_AUTH_USER', 'demo')
+BASIC_AUTH_PASSWORD = os.environ.get('BASIC_AUTH_PASSWORD', 'ecoskup')
+BASIC_AUTH_REALM = os.environ.get('BASIC_AUTH_REALM', 'EcoSkup demo')
 
 ROOT_URLCONF = 'RPRO.urls'
 
@@ -133,14 +145,13 @@ USE_TZ = True
 
 
 STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "static"),
 ]
 
 MEDIA_URL = '/media/'
-MEDIA_ROOT = (
-    os.path.join(BASE_DIR, 'media')
-)
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/3.2/ref/settings/#default-auto-field
@@ -162,5 +173,10 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = "ibrimow@gmail.com"
 EMAIL_HOST_PASSWORD="vidysmhhtdbxmohg"
 
-CSRF_TRUSTED_ORIGINS = ['https://rpro.by', 'https://cloudflare.com', 'https://rpro.by/adminlogin/']
-CSRF_COOKIE_SECURE = True
+CSRF_TRUSTED_ORIGINS = [
+    'https://rpro.by',
+    'https://cloudflare.com',
+    'https://rpro.by/adminlogin/',
+    'https://tserashchuk.pythonanywhere.com',
+]
+CSRF_COOKIE_SECURE = not DEBUG

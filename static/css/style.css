@@ -399,3 +399,202 @@ h6,
     padding-right: 0;
     border-right: none;
 }
+/* ========== Calculator (as on rpro.by) ========== */
+:root {
+    --rpro-green-dark: #3a7f0c;
+}
+
+.rpro-home-calc {
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.calcForm {
+    border-radius: 10px;
+    background: var(--rpro-green-dark);
+    padding-bottom: 20px;
+}
+
+.calcheader {
+    padding: 15px 20px 15px 24px;
+    font-weight: bold;
+    color: #fff;
+    font-size: 18px;
+}
+
+.formGlobal {
+    padding-bottom: 20px;
+}
+
+.calcItemGroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 20px;
+}
+
+.calcItemSec {
+    align-items: center;
+    justify-content: space-between;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 20px 0;
+}
+
+.calcNavs {
+    text-align: right;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.catform,
+.prodform {
+    flex: 1 1 220px;
+    min-width: 180px;
+}
+
+.countform {
+    flex: 0 1 100px;
+    min-width: 80px;
+}
+
+.countformlabel {
+    color: #fff;
+    font-size: 16px;
+    padding: 6px 4px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.priceform {
+    color: #fff;
+    text-align: right;
+    font-size: 20px;
+    padding: 10px 0;
+    min-width: 110px;
+    font-weight: 800;
+}
+
+.priceform:after {
+    content: ' ₽';
+}
+
+.summarycalc {
+    font-size: 16px;
+}
+
+.sec-button {
+    color: #fff;
+    border: 1px solid #fff;
+    background: transparent;
+    cursor: pointer;
+}
+
+.sec-button:hover {
+    color: var(--rpro-green-dark);
+    background: #fff;
+}
+
+@media (max-width: 767.98px) {
+    .rpro-home-calc {
+        margin-top: 10px;
+    }
+
+    .calcItemGroup {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 12px;
+    }
+
+    .calcItemSec {
+        padding: 16px 12px 0;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .calcNavs {
+        justify-content: stretch;
+    }
+
+    .priceform {
+        text-align: left;
+    }
+}
+
+/* ========== E-E-A-T blocks ========== */
+.eat-trust-item {
+    background: #f7faf3;
+    border: 1px solid rgba(58, 127, 12, 0.12);
+    border-radius: 12px;
+    padding: 1.1rem 0.75rem;
+}
+
+.eat-trust-num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+}
+
+.eat-trust-label {
+    font-size: 0.9rem;
+    color: #4a5560;
+}
+
+.eat-expert-card {
+    background: #fff;
+    border: 1px solid rgba(29, 40, 51, 0.08);
+    box-shadow: 0 10px 28px rgba(29, 40, 51, 0.06);
+}
+
+.eat-expert-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.eat-process-card {
+    background: #fff;
+    border: 1px solid rgba(29, 40, 51, 0.08);
+    border-radius: 12px;
+    position: relative;
+}
+
+.eat-step {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: #1d2833;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+}
+
+.eat-trust-list {
+    padding-left: 1.1rem;
+    margin-bottom: 0;
+}
+
+.eat-trust-list li {
+    margin-bottom: 0.55rem;
+}
+
+.eat-requisites {
+    box-shadow: 0 10px 28px rgba(29, 40, 51, 0.06);
+}

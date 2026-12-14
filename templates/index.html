@@ -1,150 +1,188 @@
-{% extends 'base.html' %}
+{% extends 'layouts/site.html' %}
 {% load static %}
-{% load editorjs %}
 
-{% block content %}
-<div class="container-xxl py-5 bg-primary hero-header mb-5">
-                <div class="container my-5 py-5 px-lg-5">
-                    <div class="row g-5">
-                        <div class="col-lg-6 pt-5 text-center text-lg-start">
-                            <h1 class="display-4 text-white mb-4 animated slideInLeft">Прием плат по оптовой цене</h1>
-                            <p class="text-white animated slideInLeft">Мы предлагаем одни из лучших цен на рынке и готовы к совместной работе прямо сейчас</p>
-                            <h1 class="text-white mb-4 animated slideInLeft">
-                                <small class="align-top fw-normal" style="font-size: 15px; line-height: 25px;">Цены до:</small>
-                                <span>80 000 RUB</span>
-                                <small class="align-bottom fw-normal" style="font-size: 15px; line-height: 33px;">/ КГ</small>
-                            </h1>
-                            <a href="" class="btn btn-secondary py-sm-3 px-sm-5 me-3 animated slideInLeft">Связаться</a>
-                        </div>
-                        <div class="col-lg-6 text-center text-lg-start">
-                            <img class="img-fluid animated zoomIn" src="static/img/green-board.png" alt="">
-                        </div>
-                    </div>
-                </div>
+{% block page_title %}Скупка радиодеталей в Москве и Московской области — ЭкоСкуп{% endblock %}
+{% block meta_description %}Скупка и приём радиодеталей, плат и конденсаторов КМ. Каталог с ценами в рублях, калькулятор и оценка по фото. Пункт приёма в Москве и выезды по МО.{% endblock %}
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'lib/leaflet/leaflet.css' %}">
+{% endblock %}
+
+{% block main %}
+<main>
+    <section class="hero wrap">
+        <div class="intro">
+            <h1>Скупка<br>радиодеталей<br>и плат</h1>
+            <p>Принимаем новые и б/у радиодетали по Москве и области. От одной штуки до оптовых партий.</p>
+            <a class="cta" href="#calculator"><span class="btn">Рассчитать стоимость</span><svg><use href="#arrow"/></svg></a>
+        </div>
+        <div class="assembly">
+            <img fetchpriority="high" src="{% static 'img/circuit-assembly.webp' %}" alt="Печатная плата, микросхемы, конденсаторы и транзисторы" width="983" height="998">
+        </div>
+        <ul class="benefits">
+            <li>Оплата сразу <svg><use href="#wallet"/></svg></li>
+            <li>Выезд к вам <svg><use href="#truck"/></svg></li>
+            <li>Документы по сделке <svg><use href="#shield"/></svg></li>
+        </ul>
+        <a class="map-jump" href="#trips"><svg><use href="#pin"/></svg>Карта приёма <svg class="down"><use href="#arrow"/></svg></a>
+    </section>
+
+    <section id="trips" class="wrap section">
+        <div class="heading">
+            <h2>Пункты приёма и выезды</h2>
+            <div class="filters" role="group" aria-label="Тип приёма">
+                <button data-type="all" aria-pressed="true">Все</button>
+                <button data-type="office" aria-pressed="false">Пункт приёма</button>
+                <button data-type="trip" aria-pressed="false">Выезды</button>
             </div>
         </div>
-        <!-- Navbar & Hero End -->
-
-
-        <!-- Full Screen Search Start -->
-        <div class="modal fade" id="searchModal" tabindex="-1">
-            <div class="modal-dialog modal-fullscreen">
-                <div class="modal-content" style="background: rgba(29, 40, 51, 0.8);">
-                    <div class="modal-header border-0">
-                        <button type="button" class="btn bg-white btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="locator">
+            <div class="place">
+                <label for="city">Город</label>
+                <select id="city">
+                    {% for location in locations %}<option value="{{ forloop.counter0 }}">{{ location.city }}</option>{% endfor %}
+                </select>
+                <div aria-live="polite">
+                    <div id="office">
+                        <h3>Пункт приёма в Москве</h3>
+                        <p>ул. Демонстрационная, д. 1, офис 101<br>Пн–Пт 10:00–20:00 · Сб–Вс 11:00–18:00</p>
                     </div>
-                    <div class="modal-body d-flex align-items-center justify-content-center">
-                        <div class="input-group" style="max-width: 600px;">
-                            <input type="text" class="form-control bg-transparent border-light p-3" placeholder="Type search keyword">
-                            <button class="btn btn-light px-4"><i class="bi bi-search"></i></button>
-                        </div>
+                    <div id="visit">
+                        <h3>Выезд · <span id="visit-date">{{ locations.0.date }}</span></h3>
+                        <p>Согласуйте время и место встречи по телефону.</p>
                     </div>
                 </div>
+                <a class="link" href="tel:+74951234567"><svg><use href="#phone"/></svg>+7 (495) 123-45-67</a>
+            </div>
+            <div class="map-frame">
+                <div id="pickup-map" aria-label="Карта городов приёма" role="region"></div>
+                <button class="overview" type="button">Показать все города</button>
+                <span id="map-note" hidden>Карта недоступна. Выберите город в списке.</span>
             </div>
         </div>
-        <!-- Full Screen Search End -->
+        <p class="demo-note">Демонстрационные адрес и график. Метки показывают центры городов, а не точные места встреч.</p>
+        {{ locations|json_script:"locations" }}
+    </section>
 
-
-
-
-
-
-
-        <!-- Team Start -->
-        <div class="container-xxl py-5">
-            <div class="container px-lg-5">
-                <div class="section-title position-relative text-center mx-auto mb-5 pb-4 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-                    <h1 class="mb-3">Принимаемые платы</h1>
-                    <p class="mb-1">Vero justo sed sed vero clita amet. Et justo vero sea diam elitr amet ipsum eos
-                        ipsum clita duo sed. Sed vero sea diam erat vero elitr sit clita.</p>
-                </div>
-                <div class="row g-4">
-                    {% for product in products %}
-                    <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                        <div class="team-item border-top border-5 border-primary rounded shadow overflow-hidden">
-                            <div class="text-center p-4">
-                                <img class="img-fluid mb-4" src='{{ product.product_image.url }}' alt="">
-                                <h5 class="fw-bold mb-1">{{ product.product_name }}</h5>
-                                <small>{{ product.product_short_desc }}</small>
-                            </div>
-                            <div class="d-flex justify-content-center bg-primary p-3">
-                                <a class="btn btn-square text-primary bg-white m-1" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square text-primary bg-white m-1" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square text-primary bg-white m-1" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </div>
+    <section class="wrap section" id="categories">
+        <div class="heading">
+            <h2>Что мы принимаем</h2>
+            <a class="link" href="/ceny/">Прайс-лист <svg><use href="#arrow"/></svg></a>
         </div>
-
-            <!-- Comparison Start -->
-        <div class="container-xxl py-5">
-            <div class="container px-lg-5">
-                <div class="section-title position-relative text-center mx-auto mb-5 pb-4 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-                    <h1 class="mb-3">Shared VS Dedicated Server</h1>
-                    <p class="mb-1">Vero justo sed sed vero clita amet. Et justo vero sea diam elitr amet ipsum eos
-                        ipsum clita duo sed. Sed vero sea diam erat vero elitr sit clita.</p>
-                </div>
-                <div class="row g-5 comparison position-relative">
-                    <div class="col-lg-6 pe-lg-5">
-                        <div class="section-title position-relative mx-auto mb-4 pb-4">
-                            <h3 class="fw-bold mb-0">Shared Server</h3>
-                        </div>
-                        <div class="row gy-3 gx-5">
-                            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.1s">
-                                <i class="fa fa-server fa-3x text-primary mb-3"></i>
-                                <h5 class="fw-bold">99.99% Uptime</h5>
-                                <p>Ipsum dolor diam stet stet kasd diam sea stet sed rebum dolor ipsum</p>
-                            </div>
-                            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.3s">
-                                <i class="fa fa-shield-alt fa-3x text-primary mb-3"></i>
-                                <h5 class="fw-bold">100% Secured</h5>
-                                <p>Ipsum dolor diam stet stet kasd diam sea stet sed rebum dolor ipsum</p>
-                            </div>
-                            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.5s">
-                                <i class="fa fa-cog fa-3x text-primary mb-3"></i>
-                                <h5 class="fw-bold">Control Panel</h5>
-                                <p>Ipsum dolor diam stet stet kasd diam sea stet sed rebum dolor ipsum</p>
-                            </div>
-                            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.7s">
-                                <i class="fa fa-headset fa-3x text-primary mb-3"></i>
-                                <h5 class="fw-bold">24/7 Support</h5>
-                                <p>Ipsum dolor diam stet stet kasd diam sea stet sed rebum dolor ipsum</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 ps-lg-5">
-                        <div class="section-title position-relative mx-auto mb-4 pb-4">
-                            <h3 class="fw-bold mb-0">Dedicated Server</h3>
-                        </div>
-                        <div class="row gy-3 gx-5">
-                            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.1s">
-                                <i class="fa fa-server fa-3x text-secondary mb-3"></i>
-                                <h5 class="fw-bold">99.99% Uptime</h5>
-                                <p>Ipsum dolor diam stet stet kasd diam sea stet sed rebum dolor ipsum</p>
-                            </div>
-                            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.3s">
-                                <i class="fa fa-shield-alt fa-3x text-secondary mb-3"></i>
-                                <h5 class="fw-bold">100% Secured</h5>
-                                <p>Ipsum dolor diam stet stet kasd diam sea stet sed rebum dolor ipsum</p>
-                            </div>
-                            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.5s">
-                                <i class="fa fa-cog fa-3x text-secondary mb-3"></i>
-                                <h5 class="fw-bold">Control Panel</h5>
-                                <p>Ipsum dolor diam stet stet kasd diam sea stet sed rebum dolor ipsum</p>
-                            </div>
-                            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.7s">
-                                <i class="fa fa-headset fa-3x text-secondary mb-3"></i>
-                                <h5 class="fw-bold">24/7 Support</h5>
-                                <p>Ipsum dolor diam stet stet kasd diam sea stet sed rebum dolor ipsum</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="categories">
+            {% for category in featured %}
+            <a class="category" href="{{ category.url }}">
+                <span>{{ category.name }}</span>
+                <svg class="diagonal"><use href="#arrow"/></svg>
+                <img src="{% static category.image %}" alt="">
+            </a>
+            {% endfor %}
         </div>
-        <!-- Comparison Start -->
+    </section>
 
+    <section class="wrap section" id="calculator">
+        <div class="estimate">
+            <div class="heading">
+                <h2>Калькулятор стоимости</h2>
+                <button class="link" type="button" id="clear">Сбросить расчёт <svg class="cross"><use href="#plus"/></svg></button>
+            </div>
+            <form id="estimate-form">
+                <div id="calcForm"></div>
+                <template id="calc-row">
+                    <div class="calc-row">
+                        <span class="row-number" aria-hidden="true"></span>
+                        <label>Категория
+                            <select class="catform" required>
+                                <option value="">Выберите категорию</option>
+                                {% for category in categories %}<option value="{{ category.id }}">{{ category.cat_name }}</option>{% endfor %}
+                            </select>
+                        </label>
+                        <div class="part">
+                            <label>Радиодеталь
+                                <select class="prodform" required disabled><option value="">Выберите деталь</option></select>
+                            </label>
+                            <small class="rate"></small>
+                        </div>
+                        <div class="quantity">
+                            <label><span class="unit">Количество</span>
+                                <input class="countform" inputmode="decimal" placeholder="0" required disabled>
+                            </label>
+                            <select class="measure" aria-label="Единица измерения" hidden>
+                                <option value="кг">кг</option><option value="г">г</option>
+                            </select>
+                            <span class="pieces" hidden>шт</span>
+                        </div>
+                        <div class="sum">Стоимость<output class="priceform">0 ₽</output></div>
+                        <button type="button" class="remove" aria-label="Удалить позицию"><svg class="cross"><use href="#plus"/></svg></button>
+                    </div>
+                </template>
+                <button type="button" id="add" class="link"><svg><use href="#plus"/></svg>Добавить позицию</button>
+                <div class="calc-actions">
+                    <div>Предварительная стоимость<output id="finalprice" aria-live="polite">0 ₽</output></div>
+                    <p>Точную сумму согласуем после осмотра и взвешивания деталей.</p>
+                    <button type="submit" class="cta"><span class="btn">Оформить продажу</span><svg><use href="#arrow"/></svg></button>
+                </div>
+                <p id="wholesale" hidden>Нужны оптовые условия? <a class="link" href="#contacts">Свяжитесь с менеджером</a></p>
+            </form>
+        </div>
+    </section>
+
+    <section class="wrap section" id="process">
+        <h2>Как сдать радиодетали</h2>
+        <ol class="steps">
+            <li><h3>Покажите детали</h3><p>Разложите детали по видам и сфотографируйте маркировку крупным планом. По ней специалист сможет определить серию и год выпуска.</p>
+                <button class="link" data-dialog="photo">Оценить по фото <svg><use href="#arrow"/></svg></button></li>
+            <li><h3>Согласуйте встречу</h3><p>Привезите детали в пункт приёма в Москве или договоритесь о выезде. Уточните город и примерный объём партии заранее.</p>
+                <a class="link" href="#trips">График выездов <svg><use href="#arrow"/></svg></a></li>
+            <li><h3>Получите оплату</h3><p>При вас проверим состояние, пересчитаем или взвесим детали. Покажем расчёт по каждой позиции и оплатим после согласования суммы.</p>
+                <a class="link" href="#contacts">Контакты специалиста <svg><use href="#arrow"/></svg></a></li>
+        </ol>
+    </section>
+
+    <section class="wrap section split" id="services">
+        <div><h2>Для организаций</h2><p>Поможем подготовить оборудование к списанию и организовать вывоз.</p><a class="link" href="mailto:info@demopriem.ru">Обсудить партию <svg><use href="#arrow"/></svg></a></div>
+        <div>
+            <details><summary>Техническое заключение</summary><p>Специалист осмотрит оборудование и подготовит акт о его техническом состоянии.</p></details>
+            <details><summary>Демонтаж и переработка</summary><p>Обсудим перечень техники, условия демонтажа на вашей площадке, вывоз и документы по итогам переработки.</p></details>
+            <details><summary>Безвозмездная сдача</summary><p>Оборудование можно передать на утилизацию без выплаты за содержащиеся в нём металлы. Условия зависят от объёма и состава партии.</p></details>
+        </div>
+    </section>
+    <section class="wrap section split">
+        <div><h2>Частые вопросы</h2><p>Не нашли свою деталь в каталоге? Отправьте фото специалисту.</p><button class="link" data-dialog="photo"><svg><use href="#camera"/></svg>Оценка по фото</button></div>
+        <div>
+            <details><summary>Как определяется стоимость?</summary><p>На цену влияют серия, год выпуска, сохранность выводов и содержание ценных металлов. Для уточнения состава сплава может понадобиться рентгенофлуоресцентный анализ (XRF).</p></details>
+            <details><summary>Что можно сдать кроме плат?</summary><p>Принимаем конденсаторы, микросхемы, транзисторы, разъёмы, реле и другие детали. Условия приёма бытовой техники и катализаторов уточните перед визитом.</p></details>
+            <details><summary>Как подготовить детали к оценке?</summary><p>Не стирайте маркировку и не обрезайте выводы до консультации. Отделите новые детали от бывших в употреблении и разложите по сериям.</p></details>
+            <details><summary>Можно ли приехать в выходные?</summary><p>Да, в субботу и воскресенье пункт работает с 11:00 до 18:00. В будни — с 10:00 до 20:00.</p></details>
+        </div>
+    </section>
+    {% if articles %}
+    <section class="wrap section split">
+        <div><h2>Новости</h2><a class="link" href="{% url 'news' %}">Все новости <svg><use href="#arrow"/></svg></a></div>
+        <div>{% for article in articles %}
+            <a class="route news" href="{{ article.get_absolute_url }}"><time>{{ article.pub_date|date:"d.m.Y" }}</time><span>{{ article.article_name }}</span><svg class="diagonal"><use href="#arrow"/></svg></a>
+        {% endfor %}</div>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}
+
+{% block site_dialogs %}
+<dialog id="sale" aria-labelledby="sale-title">
+    <button class="close" aria-label="Закрыть"><svg class="cross"><use href="#plus"/></svg></button>
+    <h2 id="sale-title">Оформить продажу</h2>
+    <p id="productlist"></p>
+    <form method="post" action="{% url 'home' %}">
+        {% csrf_token %}
+        <label>Ваше имя<input name="NAME" autocomplete="name"></label>
+        <label>Телефон<input required name="PHONE" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+        <input type="hidden" id="productssender" name="ppp">
+        <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+</dialog>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{% static 'js/calc.js' %}"></script>
+<script src="{% static 'lib/leaflet/leaflet.js' %}"></script>
+<script src="{% static 'js/locations.js' %}"></script>
 {% endblock %}

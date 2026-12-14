@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block styles %}
+<link rel="icon" href="{% static 'img/ecoskup.svg' %}">
+<link rel="preload" as="font" type="font/woff2" href="{% static 'fonts/manrope-cyrillic.woff2' %}" crossorigin>
+{% block page_styles %}{% endblock %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}?v=20261214x">
+{% endblock %}
+
+{% block page %}
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3h2l2 5-2.4 2.3a15 15 0 0 0 6.1 6.1L16 14l5 2v2c0 2-1 3-3 3C10 20 4 14 3 6q0-3 3-3Z"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M8 6.5h8M8 11h.1m3.9 0h.1m3.9 0h.1M8 14.5h.1m3.9 0h.1m3.9 0V18m-8 0h.1m3.9 0h.1" stroke-width="2.1"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1.3-1L4 6q-2 .5-2 3v10a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2V9q0-2-2-2H3m18 5h-5a2 2 0 0 0 0 4h5"/></symbol>
+    <symbol id="truck" viewBox="0 0 24 24"><path d="M3 17H2V5h12v12H8m6-9h4l4 5v4h-1m-5 0h-2m1-4h6"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c3 2 5 2.7 8 3v7c0 4-3 7-8 10-5-3-8-6-8-10V5c3-.3 5-1 8-3Z"/><path d="m8.5 11.5 2.5 2.6 4.7-5"/></symbol>
+</svg>
+<header id="top">
+    <div class="wrap mast">
+        <a class="brand" href="{% url 'home' %}"><img src="{% static 'img/ecoskup.svg' %}" width="41" height="41" alt="">ЭкоСкуп</a>
+        <nav id="menu" aria-label="Основное меню">
+            <button type="button" data-dialog="catalog">Каталог <svg><use href="#chevron"/></svg></button>
+            <a href="/ceny/">Цены</a>
+            {% if is_home %}
+            <a href="#calculator">Калькулятор</a>
+            <a href="#trips">Пункты приёма</a>
+            <a href="#process">Как сдать</a>
+            {% else %}
+            <a href="{% url 'home' %}#calculator">Калькулятор</a>
+            <a href="{% url 'home' %}#trips">Пункты приёма</a>
+            <a href="{% url 'home' %}#process">Как сдать</a>
+            {% endif %}
+            <a href="{% if is_home %}#contacts{% else %}{% url 'contact' %}{% endif %}">Контакты</a>
+        </nav>
+        <a class="phone" href="tel:+74951234567" aria-label="Позвонить +7 (495) 123-45-67"><svg><use href="#phone"/></svg><span>+7 (495) 123-45-67</span></a>
+        <button class="btn photo" data-dialog="photo"><svg><use href="#camera"/></svg>Оценка по фото</button>
+        <button id="menu-toggle" aria-label="Меню" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+    </div>
+</header>
+
+{% block main %}{% endblock %}
+
+<footer id="contacts">
+    <div class="wrap">
+        <div class="footer-info">
+            <div>
+                <a class="brand" href="{% url 'home' %}"><img src="{% static 'img/ecoskup.svg' %}" width="41" height="41" alt="">ЭкоСкуп</a>
+                <p>ООО «ЭкоСкуп» · демо-реквизиты<br>ИНН 7701234567 · КПП 770101001<br>ОГРН 1234567890123</p>
+            </div>
+            <div><h3>Пункт приёма</h3><p>Москва, ул. Демонстрационная, д. 1, офис 101<br>Пн–Пт: 10:00–20:00 · Сб–Вс: 11:00–18:00</p></div>
+            <div><h3>Связаться со специалистом</h3><p><a href="tel:+74951234567">+7 (495) 123-45-67</a><br><a href="mailto:info@demopriem.ru">info@demopriem.ru</a></p></div>
+        </div>
+        <div class="footer-links">
+            <span>© {% now "Y" %} ЭкоСкуп</span>
+            <a href="/skupka-radiodetaley/">Каталог</a>
+            <a href="/ceny/">Цены</a>
+            <a href="{% url 'contact' %}">Контакты</a>
+            <a href="#top">Наверх ↑</a>
+        </div>
+    </div>
+</footer>
+
+<dialog id="catalog" aria-labelledby="catalog-title">
+    <button class="close" aria-label="Закрыть"><svg class="cross"><use href="#plus"/></svg></button>
+    <h2 id="catalog-title">Каталог</h2>
+    <div class="catalog-list">
+        {% for item in catalog_menu %}
+        <a href="/{{ item.path }}/">{{ item.label }}<svg class="diagonal"><use href="#arrow"/></svg></a>
+        {% empty %}
+        <a href="/skupka-radiodetaley/">Радиодетали<svg class="diagonal"><use href="#arrow"/></svg></a>
+        <a href="/skupka-plat/">Платы<svg class="diagonal"><use href="#arrow"/></svg></a>
+        <a href="/kondensatory/">Конденсаторы<svg class="diagonal"><use href="#arrow"/></svg></a>
+        <a href="/ceny/">Цены<svg class="diagonal"><use href="#arrow"/></svg></a>
+        {% endfor %}
+    </div>
+</dialog>
+<dialog id="photo" aria-labelledby="photo-title">
+    <button class="close" aria-label="Закрыть"><svg class="cross"><use href="#plus"/></svg></button>
+    <h2 id="photo-title">Оценка по фото</h2>
+    <p>Прикрепите к письму общий снимок партии и крупный план маркировки. Укажите количество или вес, ваш город и телефон для связи.</p>
+    <p>Почта специалиста: info@demopriem.ru</p>
+    <a class="btn" href="mailto:info@demopriem.ru?subject=Оценка%20радиодеталей%20по%20фото">Открыть почту <svg><use href="#arrow"/></svg></a>
+</dialog>
+{% block site_dialogs %}{% endblock %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(() => {
+    const menu = document.getElementById('menu');
+    const toggle = document.getElementById('menu-toggle');
+    if (menu && toggle) {
+        function setMenu(open) {
+            menu.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+        }
+        toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+        document.addEventListener('click', event => {
+            if (!toggle.contains(event.target)) setMenu(false);
+        });
+    }
+    document.querySelectorAll('[data-dialog]').forEach(button => {
+        button.addEventListener('click', () => document.getElementById(button.dataset.dialog)?.showModal());
+    });
+    document.querySelectorAll('dialog').forEach(dialog => {
+        dialog.querySelector('.close')?.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog && !dialog.matches(':hover')) dialog.close();
+        });
+    });
+})();
+</script>
+{% if hero_scatter %}<script defer src="{% static 'js/parallax.js' %}"></script>{% endif %}
+{% block page_scripts %}{% endblock %}
+{% endblock %}

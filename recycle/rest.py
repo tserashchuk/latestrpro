@@ -1,31 +1,52 @@
-from recycle.models import *
-from rest_framework.serializers import HyperlinkedModelSerializer
-from rest_framework.viewsets import ModelViewSet
+from recycle.models import Category, Product
+from rest_framework import serializers
+from rest_framework.viewsets import ReadOnlyModelViewSet
 from rest_framework.routers import DefaultRouter
-from django_filters.rest_framework import DjangoFilterBackend
 
 
-class CatsSerializer(HyperlinkedModelSerializer):
+class CatsSerializer(serializers.ModelSerializer):
+    title = serializers.CharField(source='cat_name')
+
     class Meta:
         model = Category
-        fields = ['id','cat_name']
+        fields = ['id', 'title']
 
-class CatsViewSet(ModelViewSet):
-    queryset = Category.objects.all()
+
+class CatsViewSet(ReadOnlyModelViewSet):
+    queryset = Category.objects.all().order_by('id')
     serializer_class = CatsSerializer
+    pagination_class = None
 
 
-class ProductSerializer(HyperlinkedModelSerializer):
+class ProductSerializer(serializers.ModelSerializer):
+    group_id = serializers.IntegerField(source='category_id')
+    title = serializers.CharField(source='product_name')
+    price = serializers.CharField(source='product_price')
+    unit = serializers.SerializerMethodField()
+
     class Meta:
         model = Product
-        fields = '__all__'
+        fields = ['group_id', 'title', 'price', 'unit']
 
-class ProductViewSet(ModelViewSet):
-    queryset = Product.objects.all()
+    def get_unit(self, obj):
+        if obj.color == 'Штук':
+            return 'шт'
+        return 'кг'
+
+
+class ProductViewSet(ReadOnlyModelViewSet):
+    queryset = Product.objects.all().order_by('id')
     serializer_class = ProductSerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = ['category_id']
+    pagination_class = None
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        group_id = self.request.query_params.get('group_id')
+        if group_id:
+            qs = qs.filter(category_id=group_id)
+        return qs
+
 
 router = DefaultRouter()
-router.register('category', CatsViewSet)
-router.register('products', ProductViewSet)
+router.register('category', CatsViewSet, basename='category')
+router.register('products', ProductViewSet, basename='products')

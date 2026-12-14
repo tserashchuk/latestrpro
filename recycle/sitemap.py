@@ -1,5 +1,6 @@
 from django.contrib.sitemaps import Sitemap
 from recycle.models import Category, Article, Region, Product
+from recycle import catalog_structure as catalog
 from django.shortcuts import reverse
 
 class ProductSitemap(Sitemap):
@@ -24,13 +25,36 @@ class CategorySitemap(Sitemap):
     def lastmod(self, item):
         return item.pub_date
 
+    def location(self, item):
+        path = catalog.CATEGORY_PATHS.get(item.cat_slug)
+        if path:
+            return catalog.page_url(path)
+        return reverse('products', args=[item.cat_slug])
+
+
+class CatalogSitemap(Sitemap):
+    changefreq = 'weekly'
+    priority = 0.8
+    protocol = 'https'
+
+    def items(self):
+        return sorted(catalog.PAGES)
+
+    def location(self, item):
+        return catalog.page_url(item)
+
+    def priority(self, item):
+        page = catalog.get_page(item)
+        return 0.9 if page and page.get('parent') is None else 0.7
+
+
 class ServicesSitemap(Sitemap):
     changefreq = "weekly"
     priority = 0.7
     protocol = "https"
     
     def items(self):
-        return ['contact','punkty','news','priem','yuriki','bezvozm','spisanie','vyvoz', 'category','vacancies']
+        return ['contact', 'punkty', 'news', 'priem', 'yuriki', 'bezvozm', 'spisanie', 'vyvoz', 'vacancies']
 
     def location(self, item):
         return reverse(item)

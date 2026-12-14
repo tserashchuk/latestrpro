@@ -1,0 +1,88 @@
+{% extends 'layouts/site.html' %}
+{% load static %}
+
+{% block page_title %}{{ page.title }}{% endblock %}
+{% block meta_description %}{{ page.description }}{% endblock %}
+
+{% block main %}
+<main class="catalog-page">
+    <section class="wrap section catalog-hero">
+        <nav class="crumbs" aria-label="Навигация">
+            {% for crumb in breadcrumbs %}
+            {% if not forloop.last %}<a href="{{ crumb.url }}">{{ crumb.label }}</a><span>/</span>{% else %}<span>{{ crumb.label }}</span>{% endif %}
+            {% endfor %}
+        </nav>
+        <div class="catalog-intro">
+            <div class="hero-scatter" aria-hidden="true" data-parallax>
+                {% for piece in hero_scatter %}
+                <img class="scatter-piece" src="{% static piece %}" alt="" decoding="async" width="180" height="180">
+                {% endfor %}
+            </div>
+            <div class="catalog-copy">
+                <h1>{{ page.h1 }}</h1>
+                <p>{{ page.lead }}</p>
+                <div class="catalog-cta">
+                    <a class="cta" href="{% url 'home' %}#calculator"><span class="btn">Рассчитать стоимость</span><svg><use href="#arrow"/></svg></a>
+                    <button class="link" type="button" data-dialog="photo"><svg><use href="#camera"/></svg>Оценка по фото</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if children %}
+    <section class="wrap section catalog-links">
+        <h2>Разделы</h2>
+        <div class="hub-grid">
+            {% for child in children %}
+            <a class="hub-card" href="/{{ child.path }}/">
+                <span>{{ child.label }}</span>
+                <svg class="diagonal"><use href="#arrow"/></svg>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="wrap section" id="price">
+        <div class="heading">
+            <h2>{% if page.kind == 'price' %}Прайс-лист{% else %}Цены приёма{% endif %}{% if products %} <span class="price-count">{{ products|length }}</span>{% endif %}</h2>
+            {% if page.path != 'ceny' %}<a class="link" href="/ceny/">Все цены <svg><use href="#arrow"/></svg></a>{% endif %}
+        </div>
+        {% if price_groups %}
+        {% for group in price_groups %}
+        <div class="price-group">
+            <h3><a href="{{ group.url }}">{{ group.name }}</a></h3>
+            <div class="price-grid" aria-label="Прайс {{ group.name }}">
+                {% for product in group.products %}{% include 'includes/price_row.html' %}{% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        {% elif products %}
+        <div class="price-grid" aria-label="Прайс">
+            {% for product in products %}{% include 'includes/price_row.html' %}{% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-note">{{ page.empty_note|default:"Позиции уточняйте у специалиста — пришлите фото или позвоните." }}</p>
+        {% endif %}
+    </section>
+
+    {% for section in sections %}
+    <section class="wrap section">
+        <div class="heading"><h2>{{ section.title }}</h2></div>
+        <div class="price-grid">
+            {% for product in section.products %}{% include 'includes/price_row.html' %}{% endfor %}
+        </div>
+    </section>
+    {% endfor %}
+
+    <section class="wrap section catalog-next">
+        <div class="calc-actions">
+            <div>
+                <strong>Готовы сдать партию?</strong>
+                <p>Посчитайте стоимость в калькуляторе или отправьте фото специалисту.</p>
+            </div>
+            <a class="cta" href="{% url 'home' %}#calculator"><span class="btn">Открыть калькулятор</span><svg><use href="#arrow"/></svg></a>
+        </div>
+    </section>
+</main>
+{% endblock %}
